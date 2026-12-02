@@ -53,7 +53,7 @@
     },
     {
       "name": "Epi Multiome ATAC + Gene Expression",
-      "chemistry_version": "v1",
+      "chemistry_version": "v1 - GEM-X",
       "protocol_url": "https://www.10xgenomics.com/support/epi-multiome/documentation/steps/library-prep/gem-x-epi-multiome-user-guide",
       "sample_multiplexing": "singleplex",
       "cmdlines": ["cellranger-arc count"],

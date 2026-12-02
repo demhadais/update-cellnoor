@@ -299,7 +299,7 @@ chromium_chip = "GEM-X 5'"
 name = "Epi Multiome ATAC + Gene Expression"
 library_types = ["Chromatin Accessibility", "Gene Expression"]
 sample_multiplexing = "singleplex"
-chemistry_version = "v1"
+chemistry_version = "v1 - GEM-X"
 chromium_chip = "GEM-X MO"
 
 [assay_map."Single Cell 5' Gene Expression OCM v3"]
