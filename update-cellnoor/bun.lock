@@ -130,7 +130,7 @@
 
     "bundle-name": ["bundle-name@4.1.1", "", { "dependencies": { "run-applescript": "^7.0.0" } }, "sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA=="],
 
-    "cellnoor": ["cellnoor@github:thejacksonlaboratory/cellnoor#804f648", {}, "TheJacksonLaboratory-cellnoor-804f648", "sha512-cQBcpqJXpN8y1PjGf7U3lv5u90Ljw92za6H9FCjf2tzavS13LGw1T/V2Ydxnf0WV0ke9631clwiH7mkstt7yMg=="],
+    "cellnoor": ["cellnoor@github:thejacksonlaboratory/cellnoor#c09fa64", {}, "TheJacksonLaboratory-cellnoor-c09fa64", "sha512-OeRVtBNMA2cgtlTJf4g8dCMAPCP/Ndf5G5gqOByCdb92DXdiQcyIf5fvaXcA5DOURqmk7K6MT0hNROiNecAoUQ=="],
 
     "debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
 

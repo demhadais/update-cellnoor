@@ -63,10 +63,7 @@ async function listFiles(datasetDir: string): Promise<DatasetFile[]> {
   return selectFiles(datasetDir, relativePaths.toSorted());
 }
 
-const PipelineMetadata = z.object({
-  metadata_generated_date: z.string(),
-  record: z.object({ reference_path: z.string() }),
-});
+const PipelineMetadata = z.object({ metadata_generated_date: z.string() });
 
 const Versions = z.object({ pipelines: z.string() });
 
@@ -96,6 +93,60 @@ export function parsePipeline(cmdline: string, versions: unknown) {
   };
 }
 
+// `cellranger multi` writes its config CSV as comments at the top of
+// `_invocation` (see the example in chromium-datasets.test.ts). The
+// `reference` in its `[feature]` section is a feature-barcode CSV, not a
+// reference package: TheJacksonLaboratory/nf-tenx's
+// modules/cellranger_multi.nf adds one for feature barcoding
+function multiConfigReferencePaths(invocation: string): string[] {
+  const paths: string[] = [];
+  let section = "";
+
+  for (const line of invocation.split("\n")) {
+    const comment = line.match(/^#\s*(.*?)\s*$/)?.[1];
+    if (comment === undefined) {
+      continue;
+    }
+
+    section = comment.match(/^\[(.+)\]$/)?.[1] ?? section;
+    const path = comment.match(/^reference,(.+)$/)?.[1];
+    if (path && (section === "gene-expression" || section === "vdj")) {
+      paths.push(path);
+    }
+  }
+
+  return paths;
+}
+
+// The other pipelines' `_invocation` has `reference_path` (`vdj_reference_path`
+// for `cellranger vdj`), the inputs of 10XGenomics/cellranger's
+// mro/rna/sc_rna_counter_cs.mro and mro/rna/sc_vdj_assembler_cs.mro. In
+// `_cmdline`, TheJacksonLaboratory/nf-tenx's modules/cellranger_*.nf pass
+// `--transcriptome` to `cellranger count` and `--reference` to the others
+export function parseReferencePackageNames(
+  invocation: string,
+  cmdline: string,
+): string[] {
+  let paths = [
+    ...multiConfigReferencePaths(invocation),
+    ...[...invocation.matchAll(/\w*reference_path\s*=\s*"([^"]+)"/g)].flatMap(
+      ([, path]) => path ?? [],
+    ),
+  ];
+
+  if (paths.length === 0) {
+    paths = [
+      ...cmdline.matchAll(/--(?:reference|transcriptome)(?:=|\s+)"?([^"\s]+)/g),
+    ].flatMap(([, path]) => path ?? []);
+  }
+
+  if (paths.length === 0) {
+    throw new Error("found no reference path in _invocation or _cmdline");
+  }
+
+  return paths.map((path) => basename(path));
+}
+
 async function readPipeline(datasetDir: string) {
   const [cmdlinePath, ...others] = await Array.fromAsync(
     new Bun.Glob("*/_files/_cmdline").scan({ cwd: datasetDir, absolute: true }),
@@ -104,17 +155,31 @@ async function readPipeline(datasetDir: string) {
     throw new Error(`expected exactly one */_files/_cmdline in ${datasetDir}`);
   }
 
-  return parsePipeline(
-    await Bun.file(cmdlinePath).text(),
-    await Bun.file(`${dirname(cmdlinePath)}/_versions`).json(),
-  );
+  const filesDir = dirname(cmdlinePath);
+  const cmdline = await Bun.file(cmdlinePath).text();
+  const invocation = Bun.file(`${filesDir}/_invocation`);
+
+  return {
+    pipeline: parsePipeline(
+      cmdline,
+      await Bun.file(`${filesDir}/_versions`).json(),
+    ),
+    referencePackageNames: parseReferencePackageNames(
+      (await invocation.exists()) ? await invocation.text() : "",
+      cmdline,
+    ),
+  };
 }
 
 async function buildDataset(
   datasetDir: string,
-  libraryIds: Map<string, string>,
+  ids: {
+    libraries: Map<string, string>;
+    referencePackages: Map<string, string>;
+  },
 ): Promise<NewChromiumDataset> {
   const metadata = await readPipelineMetadata(datasetDir);
+  const { pipeline, referencePackageNames } = await readPipeline(datasetDir);
 
   return {
     name: basename(datasetDir),
@@ -122,10 +187,12 @@ async function buildDataset(
     delivered_at: new Date(
       `${metadata.metadata_generated_date}${EASTERN_STANDARD_TIME}`,
     ).toISOString(),
-    reference_package_name: basename(metadata.record.reference_path),
-    ...(await readPipeline(datasetDir)),
+    ...pipeline,
     library_ids: libraryReadableIds(datasetDir).map((id) =>
-      lookup(libraryIds, id, "library"),
+      lookup(ids.libraries, id, "library"),
+    ),
+    reference_package_ids: referencePackageNames.map((name) =>
+      lookup(ids.referencePackages, name, "reference_package"),
     ),
   };
 }
@@ -145,6 +212,12 @@ export async function syncChromiumDatasets(
   const existing = await fetchOrThrow(
     api.client.GET("/chromium-datasets/detailed"),
   );
+  const referencePackages = await fetchOrThrow(
+    api.client.GET("/reference-packages"),
+  );
+  const referencePackageIds = new Map(
+    referencePackages.map((p) => [p.name, p.id]),
+  );
   const existingByKey = new Map(
     existing.map((d) => [
       datasetKey(
@@ -157,7 +230,10 @@ export async function syncChromiumDatasets(
 
   for (const datasetDir of datasetDirs) {
     try {
-      const dataset = await buildDataset(datasetDir, libraryIds);
+      const dataset = await buildDataset(datasetDir, {
+        libraries: libraryIds,
+        referencePackages: referencePackageIds,
+      });
       const files = await listFiles(datasetDir);
       const current = existingByKey.get(
         datasetKey(dataset.delivered_at, libraryReadableIds(datasetDir)),
@@ -195,7 +271,24 @@ async function updateDataset(
   dataset: NewChromiumDataset,
   current: ChromiumDataset,
 ): Promise<void> {
-  const { library_ids: _, ...record } = dataset;
+  const { library_ids: _, reference_package_ids, ...record } = dataset;
+
+  const currentReferencePackageIds = current.reference_packages.map(
+    (p) => p.id,
+  );
+  if (
+    JSON.stringify(reference_package_ids.toSorted()) !==
+    JSON.stringify(currentReferencePackageIds.toSorted())
+  ) {
+    await reportLocalError(
+      api,
+      { entity: "chromium_dataset", id: dataset.name },
+      dataset,
+      new Error(
+        `its reference packages can't be changed from ${current.reference_packages.map((p) => p.name).join(", ")}, because cellnoor can't change the reference packages of a Chromium dataset it already has`,
+      ),
+    );
+  }
 
   if (!matches(record, current)) {
     await send(

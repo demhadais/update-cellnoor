@@ -48,7 +48,8 @@ export type ApiError =
   | Schemas["IndexSetError"]
   | Schemas["PersonError"]
   | Schemas["CreateChromiumDatasetError"]
-  | Schemas["DeleteChromiumDatasetError"];
+  | Schemas["DeleteChromiumDatasetError"]
+  | Schemas["ProbeSetError"];
 
 export type FetchResult<T> = {
   data?: T;

@@ -17,6 +17,8 @@ const ENTITIES = {
   index_set: { plural: "index sets" },
   tenx_assay: { plural: "10x assays" },
   multiplexing_tag: { plural: "multiplexing tags" },
+  reference_package: { plural: "reference packages" },
+  probe_set: { plural: "probe sets" },
   institution: {
     plural: "institutions",
     sheet: ({ people_and_institutions: w }) => ({
