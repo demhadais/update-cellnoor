@@ -1,5 +1,8 @@
 import {
+  fetchOrThrow,
   reportApiError,
+  reportLocalError,
+  send,
   type Api,
   type FetchResult,
   type Schemas,
@@ -11,7 +14,11 @@ export type SeedData = {
   dual_index_set_urls: string[];
   tenx_assays: Schemas["NewTenxAssay"][];
   multiplexing_tags: Schemas["MultiplexingTag"][];
+  reference_packages: Omit<Schemas["NewReferencePackage"], "reference_json">[];
+  probe_set_urls: string[];
 };
+
+const REFERENCE_PACKAGES_DIR = "/sc/service/pipelines/references";
 
 type TenxDualIndexSet = {
   "index(i7)": string;
@@ -73,7 +80,101 @@ export async function uploadSeedData(
     );
   }
 
+  await uploadReferencePackages(api, seedData.reference_packages);
+  await uploadProbeSets(api, seedData.probe_set_urls);
+
   return singleIndexSetNames;
+}
+
+async function uploadReferencePackages(
+  api: Api,
+  packages: SeedData["reference_packages"],
+): Promise<void> {
+  const existing = new Set(
+    (await fetchOrThrow(api.client.GET("/reference-packages"))).map(
+      (p) => p.name,
+    ),
+  );
+
+  for (const referencePackage of packages) {
+    if (existing.has(referencePackage.name)) {
+      continue;
+    }
+
+    const subject = {
+      entity: "reference_package",
+      id: referencePackage.name,
+    } as const;
+
+    try {
+      const body = {
+        ...referencePackage,
+        reference_json: await readReferenceJson(referencePackage.name),
+      };
+      await send(
+        api,
+        subject,
+        body,
+        api.client.POST("/reference-packages", { body }),
+      );
+    } catch (error) {
+      await reportLocalError(api, subject, referencePackage, error);
+    }
+  }
+}
+
+// The same package can be installed under more than one 10x* directory
+async function readReferenceJson(name: string): Promise<unknown> {
+  const pattern = `10x*/${name}/reference.json`;
+  const paths = await Array.fromAsync(
+    new Bun.Glob(pattern).scan({
+      cwd: REFERENCE_PACKAGES_DIR,
+      absolute: true,
+      followSymlinks: true,
+    }),
+  );
+  const [json, ...others] = new Set(
+    await Promise.all(paths.map((path) => Bun.file(path).text())),
+  );
+
+  if (json === undefined) {
+    throw new Error(`found no ${REFERENCE_PACKAGES_DIR}/${pattern}`);
+  }
+  if (others.length > 0) {
+    throw new Error(`found different ${paths.join(" and ")}`);
+  }
+
+  return JSON.parse(json);
+}
+
+async function uploadProbeSets(api: Api, urls: string[]): Promise<void> {
+  const existing = new Set(
+    (await fetchOrThrow(api.client.GET("/probe-sets"))).map(
+      (p) => p.download_url,
+    ),
+  );
+
+  for (const url of urls) {
+    // The API stores the URL as normalized by Rust's `url` crate, which
+    // follows the same WHATWG standard as `URL`
+    if (existing.has(new URL(url).href)) {
+      continue;
+    }
+
+    const csv = await (await fetch(url)).text();
+
+    await send(
+      api,
+      { entity: "probe_set", id: url },
+      { download_url: url },
+      api.client.POST("/probe-sets", {
+        params: { query: { download_url: url } },
+        body: csv,
+        bodySerializer: (body) => body,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      }),
+    );
+  }
 }
 
 export function toDualIndexSets(

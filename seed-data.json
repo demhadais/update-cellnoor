@@ -7933,5 +7933,249 @@
       "tag_id": "C1177",
       "type": "TotalSeq-C"
     }
+  ],
+  "reference_packages": [
+    {
+      "name": "refdata-gex-GRCh38-2024-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "44"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-GRCm39-2024-A",
+      "genomes": [
+        {
+          "name": "GRCm39",
+          "assembly_name": "GRCm39",
+          "assembly_accession": "GCA_000001635.9",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M33"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCm39-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-mRatBN7-2-2024-A",
+      "genomes": [
+        {
+          "name": "mRatBN7-2",
+          "assembly_name": "mRatBN7.2",
+          "assembly_accession": "GCA_015227675.2",
+          "annotation_source": "Ensembl",
+          "annotation_release": "110"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mRatBN7-2-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-GRCh38_and_GRCm39-2024-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "44"
+        },
+        {
+          "name": "GRCm39",
+          "assembly_name": "GRCm39",
+          "assembly_accession": "GCA_000001635.9",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M33"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38_and_GRCm39-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-GRCh38-2020-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "32"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2020-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-mm10-2020-A",
+      "genomes": [
+        {
+          "name": "mm10",
+          "assembly_name": "GRCm38.p6",
+          "assembly_accession": "GCA_000001635.8",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M23"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mm10-2020-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-gex-GRCh38_and_mm10-2020-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "32"
+        },
+        {
+          "name": "mm10",
+          "assembly_name": "GRCm38.p6",
+          "assembly_accession": "GCA_000001635.8",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M23"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-and-mm10-2020-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0",
+      "genomes": [
+        {
+          "name": "vdj_GRCh38_alts_ensembl",
+          "assembly_name": "GRCh38.p12",
+          "assembly_accession": "GCA_000001405.27",
+          "annotation_source": "Ensembl",
+          "annotation_release": "94"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0",
+      "genomes": [
+        {
+          "name": "vdj_GRCm38_alts_ensembl",
+          "assembly_name": "GRCm38.p6",
+          "assembly_accession": "GCA_000001635.8",
+          "annotation_source": "Ensembl",
+          "annotation_release": "94"
+        }
+      ],
+      "motifs_url": null,
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-arc-GRCh38-2024-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "44"
+        }
+      ],
+      "motifs_url": "https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-arc-GRCm39-2024-A",
+      "genomes": [
+        {
+          "name": "GRCm39",
+          "assembly_name": "GRCm39",
+          "assembly_accession": "GCA_000001635.9",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M33"
+        }
+      ],
+      "motifs_url": "https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCm39-2024-A.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-arc-GRCh38-2020-A-2.0.0",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "32"
+        }
+      ],
+      "motifs_url": "https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2020-A-2.0.0.tar.gz"
+      }
+    },
+    {
+      "name": "refdata-cellranger-arc-mm10-2020-A-2.0.0",
+      "genomes": [
+        {
+          "name": "mm10",
+          "assembly_name": "GRCm38.p6",
+          "assembly_accession": "GCA_000001635.8",
+          "annotation_source": "GENCODE",
+          "annotation_release": "M23"
+        }
+      ],
+      "motifs_url": "https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
+      "provenance": {
+        "provider": "tenx_genomics",
+        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-mm10-2020-A-2.0.0.tar.gz"
+      }
+    }
+  ],
+  "probe_set_urls": [
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Mouse_Transcriptome_Probe_Set_v1.1.1_GRCm39-2024-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v1.1.0_GRCh38-2024-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Rat_Transcriptome_Probe_Set_v2.0.0_mRatBN7-2-2024-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v2.0.0_GRCh38-2024-A.csv"
   ]
 }

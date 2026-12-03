@@ -3,6 +3,7 @@ import {
   libraryReadableIds,
   changedFiles,
   parsePipeline,
+  parseReferencePackageNames,
   selectFiles,
   type DatasetFile,
 } from "./chromium-datasets.ts";
@@ -32,6 +33,101 @@ describe("parsePipeline", () => {
   test("rejects a cmdline without a command", () => {
     expect(() =>
       parsePipeline("cellranger\n", { pipelines: "10.1.0" }),
+    ).toThrow();
+  });
+});
+
+describe("parseReferencePackageNames", () => {
+  test("reads the gene expression reference from a cellranger multi invocation's config", () => {
+    const invocation = `# [gene-expression]
+# reference,/sc/service/pipelines/references/10x-rna/refdata-gex-GRCm39-2024-A
+# expect-cells,20000
+# include-introns,false
+# create-bam,true
+# [libraries]
+# fastq_id,fastqs,feature_types
+# 26CH135-L1_GT26-26430_TCTTACTTGC-CTAGAGGTCA,/gt/gt_delivery/jax/SingleCellBiology_Group_CT/20261126_GT26-FlynnB-346,Gene Expression
+# [samples]
+# sample_id,ocm_barcode_ids,description
+# IFA17-10,OB1,Mesenteric Lymph Node
+# IFA17-17,OB2,Mesenteric Lymph Node
+# IFA18-16,OB3,Mesenteric Lymph Node
+# IFA18-6,OB4,Mesenteric Lymph Node
+@include "rna/sc_multi_cs.mro"
+
+call SC_MULTI_CS(
+    no_preflight = false,
+    config       = {
+        bytes: null,
+        file:  "/sc/service/tmp/work/db/52c83242609d03808c3b354cb076f1/26CH135-L1_IFA17-IFA18.csv",
+    },
+    sample_desc  = "",
+    sample_id    = "26CH135-L1_IFA17-IFA18",
+)
+`;
+    expect(
+      parseReferencePackageNames(
+        invocation,
+        "cellranger multi --id=26CH135-L1_IFA17-IFA18 --csv=26CH135-L1_IFA17-IFA18.csv",
+      ),
+    ).toEqual(["refdata-gex-GRCm39-2024-A"]);
+  });
+
+  test("reads the vdj reference and skips the feature reference in a cellranger multi config", () => {
+    const invocation = `# [gene-expression]
+# reference,/references/10x-rna/refdata-gex-GRCh38-2024-A/
+# [feature]
+# reference,26CH1-L1_feature_ref.csv
+# [vdj]
+# reference,/references/10x-vdj/refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0
+@include "rna/sc_multi_cs.mro"
+`;
+    expect(parseReferencePackageNames(invocation, "")).toEqual([
+      "refdata-gex-GRCh38-2024-A",
+      "refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0",
+    ]);
+  });
+
+  test("reads reference_path and vdj_reference_path from other invocations", () => {
+    expect(
+      parseReferencePackageNames(
+        `call SC_ATAC_GEX_COUNTER_CS(
+    sample_id                   = "42_4",
+    reference_path              = "/references/10x-arc/refdata-cellranger-arc-GRCh38-2020-A-2.0.0",
+    feature_reference           = null,
+)`,
+        "",
+      ),
+    ).toEqual(["refdata-cellranger-arc-GRCh38-2020-A-2.0.0"]);
+    expect(
+      parseReferencePackageNames(
+        `    vdj_reference_path = "/references/10x-vdj/refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0",`,
+        "",
+      ),
+    ).toEqual(["refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0"]);
+  });
+
+  test("falls back to the cmdline when the invocation has no reference", () => {
+    expect(
+      parseReferencePackageNames(
+        "",
+        "cellranger count --id=x --transcriptome=/references/10x-rna/refdata-gex-GRCh38-2024-A --expect-cells=6000",
+      ),
+    ).toEqual(["refdata-gex-GRCh38-2024-A"]);
+    expect(
+      parseReferencePackageNames(
+        "call SC_ATAC_COUNTER_CS()",
+        'cellranger-atac count --id=x --reference "/references/10x-atac/refdata-cellranger-arc-GRCh38-2024-A"\n',
+      ),
+    ).toEqual(["refdata-cellranger-arc-GRCh38-2024-A"]);
+  });
+
+  test("rejects a dataset without a reference in either file", () => {
+    expect(() =>
+      parseReferencePackageNames(
+        "call SC_MULTI_CS()",
+        "cellranger multi --id=x --csv=x.csv",
+      ),
     ).toThrow();
   });
 });
