@@ -31,50 +31,50 @@ The one exception is `refdata-gex-GRCh38_and_mm10-2020-A`. 10x distributes it as
 
 `genomes[*].name`, `annotation_source` and `annotation_release` come from each package's `reference.json`. For the 2020-A ARC packages, that file was read on the production server under `/sc/service/pipelines/references/10x-arc/`. For the others, it was extracted from the tarball at the package's `download_url`. For the gex and ARC packages, the genome name and GTF URL in the build notes agree.
 
-| Package | `genomes` in `reference.json` | `input_gtf_files` in `reference.json` | `annotation_source` | `annotation_release` |
-| --- | --- | --- | --- | --- |
-| `refdata-gex-GRCh38-2024-A` | `GRCh38` | `gencode.v44.primary_assembly.annotation.gtf.filtered` | `GENCODE` | `44` |
-| `refdata-gex-GRCm39-2024-A` | `GRCm39` | `gencode.vM33.primary_assembly.annotation.gtf.filtered` | `GENCODE` | `M33` |
-| `refdata-gex-mRatBN7-2-2024-A` | `mRatBN7-2` | `Rattus_norvegicus.mRatBN7.2.110.filtered.gtf` | `Ensembl` | `110` |
-| `refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0` | `vdj_GRCm38_alts_ensembl` | `release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf` | `Ensembl` | `94` |
-| `refdata-cellranger-arc-GRCm39-2024-A` | `GRCm39` | `gencode.vM33.primary_assembly.annotation.gtf.filtered` | `GENCODE` | `M33` |
-| `refdata-cellranger-arc-GRCh38-2020-A-2.0.0` | `GRCh38` | `gencode.v32.primary_assembly.annotation.gtf.filtered` | `GENCODE` | `32` |
-| `refdata-cellranger-arc-mm10-2020-A-2.0.0` | `mm10` | `gencode.vM23.primary_assembly.annotation.gtf.filtered` | `GENCODE` | `M23` |
+| Package                                            | `genomes` in `reference.json` | `input_gtf_files` in `reference.json`                    | `annotation_source` | `annotation_release` |
+| -------------------------------------------------- | ----------------------------- | -------------------------------------------------------- | ------------------- | -------------------- |
+| `refdata-gex-GRCh38-2024-A`                        | `GRCh38`                      | `gencode.v44.primary_assembly.annotation.gtf.filtered`   | `GENCODE`           | `44`                 |
+| `refdata-gex-GRCm39-2024-A`                        | `GRCm39`                      | `gencode.vM33.primary_assembly.annotation.gtf.filtered`  | `GENCODE`           | `M33`                |
+| `refdata-gex-mRatBN7-2-2024-A`                     | `mRatBN7-2`                   | `Rattus_norvegicus.mRatBN7.2.110.filtered.gtf`           | `Ensembl`           | `110`                |
+| `refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0` | `vdj_GRCm38_alts_ensembl`     | `release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf` | `Ensembl`           | `94`                 |
+| `refdata-cellranger-arc-GRCm39-2024-A`             | `GRCm39`                      | `gencode.vM33.primary_assembly.annotation.gtf.filtered`  | `GENCODE`           | `M33`                |
+| `refdata-cellranger-arc-GRCh38-2020-A-2.0.0`       | `GRCh38`                      | `gencode.v32.primary_assembly.annotation.gtf.filtered`   | `GENCODE`           | `32`                 |
+| `refdata-cellranger-arc-mm10-2020-A-2.0.0`         | `mm10`                        | `gencode.vM23.primary_assembly.annotation.gtf.filtered`  | `GENCODE`           | `M23`                |
 
 For the three gex 2020-A packages, `reference.json` was not read. Their genome names come from the Cell Ranger build notes: `genome` in the single-genome scripts, and `human_genome` then `mouse_genome` (the order they are passed to `mkref`) in the combined script. Their annotations come from the `gtf_url`s there.
 
-| Package | Genome names | GTF | `annotation_source` | `annotation_release` |
-| --- | --- | --- | --- | --- |
-| `refdata-gex-GRCh38-2020-A` | `GRCh38` | `gencode.v32.primary_assembly.annotation.gtf.gz` | `GENCODE` | `32` |
-| `refdata-gex-mm10-2020-A` | `mm10` | `gencode.vM23.primary_assembly.annotation.gtf.gz` | `GENCODE` | `M23` |
-| `refdata-gex-GRCh38_and_mm10-2020-A` | `GRCh38`, `mm10` | `gencode.v32...` and `gencode.vM23...` | `GENCODE` | `32`, `M23` |
+| Package                              | Genome names     | GTF                                               | `annotation_source` | `annotation_release` |
+| ------------------------------------ | ---------------- | ------------------------------------------------- | ------------------- | -------------------- |
+| `refdata-gex-GRCh38-2020-A`          | `GRCh38`         | `gencode.v32.primary_assembly.annotation.gtf.gz`  | `GENCODE`           | `32`                 |
+| `refdata-gex-mm10-2020-A`            | `mm10`           | `gencode.vM23.primary_assembly.annotation.gtf.gz` | `GENCODE`           | `M23`                |
+| `refdata-gex-GRCh38_and_mm10-2020-A` | `GRCh38`, `mm10` | `gencode.v32...` and `gencode.vM23...`            | `GENCODE`           | `32`, `M23`          |
 
 ### Assemblies
 
 `reference.json` does not name the assembly. The assembly name and accession are the ones Ensembl used in the release the FASTA came from.
 
-| Package | FASTA source | `assembly_name` | `assembly_accession` | Source for the assembly |
-| --- | --- | --- | --- | --- |
-| `refdata-gex-GRCh38-2024-A` | Ensembl 109 (`fasta_url` in the Cell Ranger build notes) | `GRCh38.p13` | `GCA_000001405.28` | [Ensembl release 109 species table](https://ftp.ensembl.org/pub/release-109/species_EnsemblVertebrates.txt) |
-| `refdata-gex-GRCm39-2024-A` | Ensembl 110 (`fasta_url` in the Cell Ranger build notes) | `GRCm39` | `GCA_000001635.9` | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt) |
-| `refdata-gex-mRatBN7-2-2024-A` | Ensembl 110 (FASTA URL in the Cell Ranger build notes) | `mRatBN7.2` | `GCA_015227675.2` | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt) |
-| `refdata-gex-GRCh38-2020-A` | Ensembl 98 (`fasta_url` in the Cell Ranger build notes) | `GRCh38.p13` | `GCA_000001405.28` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt) |
-| `refdata-gex-mm10-2020-A` | Ensembl 98 GRCm38 (`fasta_url` in the Cell Ranger build notes) | `GRCm38.p6` | `GCA_000001635.8` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt) |
-| `refdata-gex-GRCh38_and_mm10-2020-A` | Ensembl 98 for both (`human_fasta_url`, `mouse_fasta_url` in the Cell Ranger build notes) | `GRCh38.p13`, `GRCm38.p6` | `GCA_000001405.28`, `GCA_000001635.8` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt) |
-| `refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0` | Ensembl 94 (`input_fasta_files` starts with `release-94/`) | `GRCm38.p6` | `GCA_000001635.8` | The `#!genome-build` and `#!genome-build-accession` lines of the [Ensembl release 94 GTF](https://ftp.ensembl.org/pub/release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf.gz) |
-| `refdata-cellranger-arc-GRCm39-2024-A` | Ensembl 110 (`fasta_url` in the ARC build notes) | `GRCm39` | `GCA_000001635.9` | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt) |
-| `refdata-cellranger-arc-GRCh38-2020-A-2.0.0` | Ensembl 98 (`fasta_url` in the ARC build notes) | `GRCh38.p13` | `GCA_000001405.28` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt) |
-| `refdata-cellranger-arc-mm10-2020-A-2.0.0` | Ensembl 98 GRCm38 (`fasta_url` in the ARC build notes) | `GRCm38.p6` | `GCA_000001635.8` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt) |
+| Package                                            | FASTA source                                                                              | `assembly_name`           | `assembly_accession`                  | Source for the assembly                                                                                                                                                          |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `refdata-gex-GRCh38-2024-A`                        | Ensembl 109 (`fasta_url` in the Cell Ranger build notes)                                  | `GRCh38.p13`              | `GCA_000001405.28`                    | [Ensembl release 109 species table](https://ftp.ensembl.org/pub/release-109/species_EnsemblVertebrates.txt)                                                                      |
+| `refdata-gex-GRCm39-2024-A`                        | Ensembl 110 (`fasta_url` in the Cell Ranger build notes)                                  | `GRCm39`                  | `GCA_000001635.9`                     | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt)                                                                      |
+| `refdata-gex-mRatBN7-2-2024-A`                     | Ensembl 110 (FASTA URL in the Cell Ranger build notes)                                    | `mRatBN7.2`               | `GCA_015227675.2`                     | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt)                                                                      |
+| `refdata-gex-GRCh38-2020-A`                        | Ensembl 98 (`fasta_url` in the Cell Ranger build notes)                                   | `GRCh38.p13`              | `GCA_000001405.28`                    | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt)                                                                        |
+| `refdata-gex-mm10-2020-A`                          | Ensembl 98 GRCm38 (`fasta_url` in the Cell Ranger build notes)                            | `GRCm38.p6`               | `GCA_000001635.8`                     | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt)                                                                        |
+| `refdata-gex-GRCh38_and_mm10-2020-A`               | Ensembl 98 for both (`human_fasta_url`, `mouse_fasta_url` in the Cell Ranger build notes) | `GRCh38.p13`, `GRCm38.p6` | `GCA_000001405.28`, `GCA_000001635.8` | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt)                                                                        |
+| `refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0` | Ensembl 94 (`input_fasta_files` starts with `release-94/`)                                | `GRCm38.p6`               | `GCA_000001635.8`                     | The `#!genome-build` and `#!genome-build-accession` lines of the [Ensembl release 94 GTF](https://ftp.ensembl.org/pub/release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf.gz) |
+| `refdata-cellranger-arc-GRCm39-2024-A`             | Ensembl 110 (`fasta_url` in the ARC build notes)                                          | `GRCm39`                  | `GCA_000001635.9`                     | [Ensembl release 110 species table](https://ftp.ensembl.org/pub/release-110/species_EnsemblVertebrates.txt)                                                                      |
+| `refdata-cellranger-arc-GRCh38-2020-A-2.0.0`       | Ensembl 98 (`fasta_url` in the ARC build notes)                                           | `GRCh38.p13`              | `GCA_000001405.28`                    | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt)                                                                        |
+| `refdata-cellranger-arc-mm10-2020-A-2.0.0`         | Ensembl 98 GRCm38 (`fasta_url` in the ARC build notes)                                    | `GRCm38.p6`               | `GCA_000001635.8`                     | [Ensembl release 98 species table](https://ftp.ensembl.org/pub/release-98/species_EnsemblVertebrates.txt)                                                                        |
 
 ### Motifs
 
 Each ARC package's `motifs_url` is the `motifs_url` in its build script in the ARC build notes.
 
-| Package | `motifs_url` |
-| --- | --- |
-| `refdata-cellranger-arc-GRCm39-2024-A` | <https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt> |
+| Package                                      | `motifs_url`                                                                                                   |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `refdata-cellranger-arc-GRCm39-2024-A`       | <https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt>   |
 | `refdata-cellranger-arc-GRCh38-2020-A-2.0.0` | <https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt> |
-| `refdata-cellranger-arc-mm10-2020-A-2.0.0` | <https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt> |
+| `refdata-cellranger-arc-mm10-2020-A-2.0.0`   | <https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt> |
 
 The `regions/motifs.pfm` in `refdata-cellranger-arc-GRCm39-2024-A` has the same 879 motif IDs and the same matrices as the file at its `motifs_url`. Only the headers differ, because the build script rewrites `>MA0004.1	Arnt` as `>Arnt_MA0004.1`.
 

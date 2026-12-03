@@ -273,7 +273,9 @@ async function updateDataset(
 ): Promise<void> {
   const { library_ids: _, reference_package_ids, ...record } = dataset;
 
-  const currentReferencePackageIds = current.reference_packages.map((p) => p.id);
+  const currentReferencePackageIds = current.reference_packages.map(
+    (p) => p.id,
+  );
   if (
     JSON.stringify(reference_package_ids.toSorted()) !==
     JSON.stringify(currentReferencePackageIds.toSorted())
