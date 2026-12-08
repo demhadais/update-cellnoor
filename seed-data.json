@@ -7947,10 +7947,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2024-A.tar.gz"
     },
     {
       "name": "refdata-gex-GRCm39-2024-A",
@@ -7964,10 +7962,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCm39-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCm39-2024-A.tar.gz"
     },
     {
       "name": "refdata-gex-mRatBN7-2-2024-A",
@@ -7981,10 +7977,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mRatBN7-2-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mRatBN7-2-2024-A.tar.gz"
     },
     {
       "name": "refdata-gex-GRCh38_and_GRCm39-2024-A",
@@ -8005,10 +7999,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38_and_GRCm39-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38_and_GRCm39-2024-A.tar.gz"
     },
     {
       "name": "refdata-gex-GRCh38-2020-A",
@@ -8022,10 +8014,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2020-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2020-A.tar.gz"
     },
     {
       "name": "refdata-gex-mm10-2020-A",
@@ -8039,10 +8029,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mm10-2020-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-mm10-2020-A.tar.gz"
     },
     {
       "name": "refdata-gex-GRCh38_and_mm10-2020-A",
@@ -8063,10 +8051,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-and-mm10-2020-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-and-mm10-2020-A.tar.gz"
     },
     {
       "name": "refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0",
@@ -8080,10 +8066,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCh38-alts-ensembl-7.1.0.tar.gz"
     },
     {
       "name": "refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0",
@@ -8097,10 +8081,8 @@
         }
       ],
       "motifs_url": null,
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-vdj/refdata-cellranger-vdj-GRCm38-alts-ensembl-7.0.0.tar.gz"
     },
     {
       "name": "refdata-cellranger-arc-GRCh38-2024-A",
@@ -8114,10 +8096,8 @@
         }
       ],
       "motifs_url": "https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2024-A.tar.gz"
     },
     {
       "name": "refdata-cellranger-arc-GRCm39-2024-A",
@@ -8131,10 +8111,23 @@
         }
       ],
       "motifs_url": "https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCm39-2024-A.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCm39-2024-A.tar.gz"
+    },
+    {
+      "name": "refdata-cellranger-arc-GRCh38-2020-A",
+      "genomes": [
+        {
+          "name": "GRCh38",
+          "assembly_name": "GRCh38.p13",
+          "assembly_accession": "GCA_000001405.28",
+          "annotation_source": "GENCODE",
+          "annotation_release": "32"
+        }
+      ],
+      "motifs_url": "https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2020-A.tar.gz"
     },
     {
       "name": "refdata-cellranger-arc-GRCh38-2020-A-2.0.0",
@@ -8148,10 +8141,8 @@
         }
       ],
       "motifs_url": "https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2020-A-2.0.0.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-GRCh38-2020-A-2.0.0.tar.gz"
     },
     {
       "name": "refdata-cellranger-arc-mm10-2020-A-2.0.0",
@@ -8165,10 +8156,67 @@
         }
       ],
       "motifs_url": "https://jaspar.genereg.net/download/data/2018/CORE/JASPAR2018_CORE_vertebrates_non-redundant_pfms_jaspar.txt",
-      "provenance": {
-        "provider": "tenx_genomics",
-        "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-mm10-2020-A-2.0.0.tar.gz"
-      }
+      "provider": "10x Genomics",
+      "download_url": "https://cf.10xgenomics.com/supp/cell-arc/refdata-cellranger-arc-mm10-2020-A-2.0.0.tar.gz"
+    },
+    {
+      "name": "mm-c57bl6j-v3",
+      "genomes": [
+        {
+          "name": "mm-c57bl6j-v3",
+          "assembly_name": "C57BL_6J_T2T_v1",
+          "assembly_accession": "GCA_964188535.1",
+          "annotation_source": "Ensembl",
+          "annotation_release": "2024_08"
+        }
+      ],
+      "motifs_url": null,
+      "provider": "custom",
+      "build_notes": "Built with Cell Ranger 10.0.0 from the softmasked genome FASTA and the GTF of Ensembl's 2024_08 gene set for C57BL_6J_T2T_v1. Before `cellranger mkref`, the GTF was filtered to genes whose gene_biotype is protein_coding, lincRNA, antisense, IG_LV_gene, IG_V_gene, IG_V_pseudogene, IG_D_gene, IG_J_gene, IG_J_pseudogene, IG_C_gene, IG_C_pseudogene, TR_V_gene, TR_V_pseudogene, TR_D_gene, TR_J_gene, TR_J_pseudogene or TR_C_gene. This GTF labels long non-coding genes lncRNA, which is not in that list, so the package has no long non-coding genes. Gene IDs are the GTF's own. This summary was generated with the assistance of an LLM. Please verify this information before use.",
+      "source_urls": [
+        "https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/964/188/535/1/ensembl/2024_08/genome/softmasked.fa.bgz",
+        "https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/964/188/535/1/ensembl/2024_08/geneset/genes.gtf.gz"
+      ],
+      "reference_json_path": "/sc/service/pipelines/references/10x/mouse-strains/mm-c57bl6j-v3/reference.json"
+    },
+    {
+      "name": "mm-dba2j-v3",
+      "genomes": [
+        {
+          "name": "mm-dba2j-v3",
+          "assembly_name": "DBA_2J_v3",
+          "assembly_accession": "GCA_921998315.2",
+          "annotation_source": "Ensembl",
+          "annotation_release": "2025_07"
+        }
+      ],
+      "motifs_url": null,
+      "provider": "custom",
+      "build_notes": "Built with Cell Ranger 10.0.0 from the softmasked genome FASTA and the GTF of Ensembl's 2025_07 gene set for DBA_2J_v3. Before `cellranger mkref`, the GTF was filtered to genes whose gene_biotype is protein_coding, lincRNA, antisense, IG_LV_gene, IG_V_gene, IG_V_pseudogene, IG_D_gene, IG_J_gene, IG_J_pseudogene, IG_C_gene, IG_C_pseudogene, TR_V_gene, TR_V_pseudogene, TR_D_gene, TR_J_gene, TR_J_pseudogene or TR_C_gene. This GTF labels long non-coding genes lncRNA, which is not in that list, so the package has no long non-coding genes. Gene IDs are the GTF's own. This summary was generated with the assistance of an LLM. Please verify this information before use.",
+      "source_urls": [
+        "https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/921/998/315/2/ensembl/2025_07/genome/softmasked.fa.bgz",
+        "https://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/921/998/315/2/ensembl/2025_07/geneset/genes.gtf.gz"
+      ],
+      "reference_json_path": "/sc/service/pipelines/references/10x/mouse-strains/mm-dba2j-v3/reference.json"
+    },
+    {
+      "name": "calJac240_pri_t2t_marmoset",
+      "genomes": [
+        {
+          "name": "calJac240_pri_t2t_marmoset",
+          "assembly_name": "calJac240_pri",
+          "assembly_accession": "GCF_049354715.1",
+          "annotation_source": "NCBI RefSeq",
+          "annotation_release": "GCF_049354715.1-RS_2025_12"
+        }
+      ],
+      "motifs_url": null,
+      "provider": "custom",
+      "source_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/049/354/715/GCF_049354715.1_calJac240_pri/",
+        "https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/Callithrix_jacchus/GCF_049354715.1-RS_2025_12/"
+      ],
+      "reference_json_path": "/sc/service/pipelines/references/10x/custom/calJac240_pri_t2t_marmoset/reference.json"
     }
   ],
   "probe_set_urls": [
@@ -8176,6 +8224,10 @@
     "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v1.1.0_GRCh38-2024-A.csv",
     "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Rat_Transcriptome_Probe_Set_v2.0.0_mRatBN7-2-2024-A.csv",
     "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A.csv",
-    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v2.0.0_GRCh38-2024-A.csv"
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v2.0.0_GRCh38-2024-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v1.0_GRCh38-2020-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Human_Transcriptome_Probe_Set_v1.0.1_GRCh38-2020-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Mouse_Transcriptome_Probe_Set_v1.0_mm10-2020-A.csv",
+    "https://cf.10xgenomics.com/supp/cell-exp/probeset/Chromium_Mouse_Transcriptome_Probe_Set_v1.0.1_mm10-2020-A.csv"
   ]
 }

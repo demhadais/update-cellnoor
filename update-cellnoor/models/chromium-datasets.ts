@@ -9,6 +9,7 @@ import {
   type Schemas,
 } from "../api.ts";
 import { matches } from "../compare.ts";
+import { UnknownReference } from "../report.ts";
 import { EASTERN_STANDARD_TIME, lookup } from "../rows.ts";
 
 const LIBRARY_READABLE_ID = /25E\d+-L\d+|26CH\d+-L\d+/g;
@@ -94,12 +95,16 @@ export function parsePipeline(cmdline: string, versions: unknown) {
 }
 
 // `cellranger multi` writes its config CSV as comments at the top of
-// `_invocation` (see the example in chromium-datasets.test.ts). The
+// `_invocation` (see the examples in chromium-datasets.test.ts). The
 // `reference` in its `[feature]` section is a feature-barcode CSV, not a
 // reference package: TheJacksonLaboratory/nf-tenx's
 // modules/cellranger_multi.nf adds one for feature barcoding
-function multiConfigReferencePaths(invocation: string): string[] {
-  const paths: string[] = [];
+function multiConfigValues(
+  invocation: string,
+  key: string,
+  sections: string[],
+): string[] {
+  const values: string[] = [];
   let section = "";
 
   for (const line of invocation.split("\n")) {
@@ -109,13 +114,19 @@ function multiConfigReferencePaths(invocation: string): string[] {
     }
 
     section = comment.match(/^\[(.+)\]$/)?.[1] ?? section;
-    const path = comment.match(/^reference,(.+)$/)?.[1];
-    if (path && (section === "gene-expression" || section === "vdj")) {
-      paths.push(path);
+    const value = comment.startsWith(`${key},`)
+      ? comment.slice(key.length + 1)
+      : "";
+    if (value && sections.includes(section)) {
+      values.push(value);
     }
   }
 
-  return paths;
+  return values;
+}
+
+export function parseProbeSetPaths(invocation: string): string[] {
+  return multiConfigValues(invocation, "probe-set", ["gene-expression"]);
 }
 
 // The other pipelines' `_invocation` has `reference_path` (`vdj_reference_path`
@@ -128,7 +139,7 @@ export function parseReferencePackageNames(
   cmdline: string,
 ): string[] {
   let paths = [
-    ...multiConfigReferencePaths(invocation),
+    ...multiConfigValues(invocation, "reference", ["gene-expression", "vdj"]),
     ...[...invocation.matchAll(/\w*reference_path\s*=\s*"([^"]+)"/g)].flatMap(
       ([, path]) => path ?? [],
     ),
@@ -138,10 +149,6 @@ export function parseReferencePackageNames(
     paths = [
       ...cmdline.matchAll(/--(?:reference|transcriptome)(?:=|\s+)"?([^"\s]+)/g),
     ].flatMap(([, path]) => path ?? []);
-  }
-
-  if (paths.length === 0) {
-    throw new Error("found no reference path in _invocation or _cmdline");
   }
 
   return paths.map((path) => basename(path));
@@ -157,29 +164,113 @@ async function readPipeline(datasetDir: string) {
 
   const filesDir = dirname(cmdlinePath);
   const cmdline = await Bun.file(cmdlinePath).text();
-  const invocation = Bun.file(`${filesDir}/_invocation`);
+  const invocationFile = Bun.file(`${filesDir}/_invocation`);
+  const invocation = (await invocationFile.exists())
+    ? await invocationFile.text()
+    : "";
+
+  const referencePackageNames = parseReferencePackageNames(invocation, cmdline);
+  const probeSetPaths = parseProbeSetPaths(invocation);
+  if (referencePackageNames.length === 0 && probeSetPaths.length === 0) {
+    throw new Error(
+      "found no reference path or probe set in _invocation or _cmdline",
+    );
+  }
 
   return {
     pipeline: parsePipeline(
       cmdline,
       await Bun.file(`${filesDir}/_versions`).json(),
     ),
-    referencePackageNames: parseReferencePackageNames(
-      (await invocation.exists()) ? await invocation.text() : "",
-      cmdline,
-    ),
+    referencePackageNames,
+    probeSetPaths,
   };
 }
 
+type ProbeSetNames = Pick<
+  NewChromiumDataset,
+  "predesigned_probe_set_name" | "custom_probe_set_name"
+>;
+
+type KnownProbeSets = {
+  predesignedByFileName: Map<string, string>;
+  // `undefined` means the upload failed
+  customByContents: Map<string, string | undefined>;
+};
+
+async function resolveProbeSets(
+  api: Api,
+  paths: string[],
+  known: KnownProbeSets,
+): Promise<ProbeSetNames> {
+  const predesigned: string[] = [];
+  const custom: string[] = [];
+
+  for (const path of paths) {
+    const name = known.predesignedByFileName.get(basename(path));
+    if (name) {
+      predesigned.push(name);
+    } else {
+      custom.push(await customProbeSetName(api, path, known.customByContents));
+    }
+  }
+
+  if (predesigned.length > 1 || custom.length > 1) {
+    throw new Error(
+      `expected at most one predesigned and one custom probe set, but found ${paths.join(", ")}`,
+    );
+  }
+
+  return {
+    predesigned_probe_set_name: predesigned[0] ?? null,
+    custom_probe_set_name: custom[0] ?? null,
+  };
+}
+
+// The API doesn't store a custom probe set's file name, so the file is matched
+// by its contents. The API rejects the upload if the file isn't a custom probe
+// set
+async function customProbeSetName(
+  api: Api,
+  path: string,
+  customByContents: KnownProbeSets["customByContents"],
+): Promise<string> {
+  const csv = await Bun.file(path).text();
+  const subject = { entity: "probe_set", id: basename(path) } as const;
+
+  if (!customByContents.has(csv)) {
+    const created = await send(
+      api,
+      subject,
+      path,
+      api.client.POST("/probe-sets/custom", {
+        body: csv,
+        bodySerializer: (body) => body,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      }),
+    );
+    customByContents.set(csv, created?.name);
+  }
+
+  const name = customByContents.get(csv);
+  if (name === undefined) {
+    throw new UnknownReference(subject);
+  }
+  return name;
+}
+
 async function buildDataset(
+  api: Api,
   datasetDir: string,
   ids: {
     libraries: Map<string, string>;
     referencePackages: Map<string, string>;
+    probeSets: KnownProbeSets;
   },
 ): Promise<NewChromiumDataset> {
   const metadata = await readPipelineMetadata(datasetDir);
-  const { pipeline, referencePackageNames } = await readPipeline(datasetDir);
+  const { pipeline, referencePackageNames, probeSetPaths } =
+    await readPipeline(datasetDir);
 
   return {
     name: basename(datasetDir),
@@ -191,9 +282,10 @@ async function buildDataset(
     library_ids: libraryReadableIds(datasetDir).map((id) =>
       lookup(ids.libraries, id, "library"),
     ),
-    reference_package_ids: referencePackageNames.map((name) =>
+    reference_package_names: referencePackageNames.map((name) =>
       lookup(ids.referencePackages, name, "reference_package"),
     ),
+    ...(await resolveProbeSets(api, probeSetPaths, ids.probeSets)),
   };
 }
 
@@ -215,9 +307,24 @@ export async function syncChromiumDatasets(
   const referencePackages = await fetchOrThrow(
     api.client.GET("/reference-packages"),
   );
-  const referencePackageIds = new Map(
-    referencePackages.map((p) => [p.name, p.id]),
+  const referencePackageNames = new Map(
+    referencePackages.map((p) => [p.name, p.name]),
   );
+  const predesignedProbeSets = await fetchOrThrow(
+    api.client.GET("/probe-sets/predesigned"),
+  );
+  const customProbeSets = await fetchOrThrow(
+    api.client.GET("/probe-sets/custom"),
+  );
+  const probeSets: KnownProbeSets = {
+    predesignedByFileName: new Map(
+      predesignedProbeSets.map((p) => [
+        basename(new URL(p.download_url).pathname),
+        p.name,
+      ]),
+    ),
+    customByContents: new Map(customProbeSets.map((p) => [p.contents, p.name])),
+  };
   const existingByKey = new Map(
     existing.map((d) => [
       datasetKey(
@@ -230,9 +337,10 @@ export async function syncChromiumDatasets(
 
   for (const datasetDir of datasetDirs) {
     try {
-      const dataset = await buildDataset(datasetDir, {
+      const dataset = await buildDataset(api, datasetDir, {
         libraries: libraryIds,
-        referencePackages: referencePackageIds,
+        referencePackages: referencePackageNames,
+        probeSets,
       });
       const files = await listFiles(datasetDir);
       const current = existingByKey.get(
@@ -271,21 +379,21 @@ async function updateDataset(
   dataset: NewChromiumDataset,
   current: ChromiumDataset,
 ): Promise<void> {
-  const { library_ids: _, reference_package_ids, ...record } = dataset;
+  const { library_ids: _, reference_package_names, ...record } = dataset;
 
-  const currentReferencePackageIds = current.reference_packages.map(
-    (p) => p.id,
+  const currentReferencePackageNames = current.reference_packages.map(
+    (p) => p.name,
   );
   if (
-    JSON.stringify(reference_package_ids.toSorted()) !==
-    JSON.stringify(currentReferencePackageIds.toSorted())
+    JSON.stringify(reference_package_names.toSorted()) !==
+    JSON.stringify(currentReferencePackageNames.toSorted())
   ) {
     await reportLocalError(
       api,
       { entity: "chromium_dataset", id: dataset.name },
       dataset,
       new Error(
-        `its reference packages can't be changed from ${current.reference_packages.map((p) => p.name).join(", ")}, because cellnoor can't change the reference packages of a Chromium dataset it already has`,
+        `its reference packages can't be changed from ${currentReferencePackageNames.join(", ")}, because cellnoor can't change the reference packages of a Chromium dataset it already has`,
       ),
     );
   }
