@@ -14,7 +14,9 @@ export type SeedData = {
   dual_index_set_urls: string[];
   tenx_assays: Schemas["NewTenxAssay"][];
   multiplexing_tags: Schemas["MultiplexingTag"][];
-  reference_packages: Omit<Schemas["NewReferencePackage"], "reference_json">[];
+  reference_packages: (Omit<Schemas["ReferencePackage"], "reference_json"> & {
+    reference_json_path?: string;
+  })[];
   probe_set_urls: string[];
 };
 
@@ -96,7 +98,7 @@ async function uploadReferencePackages(
     ),
   );
 
-  for (const referencePackage of packages) {
+  for (const { reference_json_path, ...referencePackage } of packages) {
     if (existing.has(referencePackage.name)) {
       continue;
     }
@@ -109,7 +111,9 @@ async function uploadReferencePackages(
     try {
       const body = {
         ...referencePackage,
-        reference_json: await readReferenceJson(referencePackage.name),
+        reference_json: reference_json_path
+          ? await Bun.file(reference_json_path).json()
+          : await readReferenceJson(referencePackage.name),
       };
       await send(
         api,
@@ -149,7 +153,7 @@ async function readReferenceJson(name: string): Promise<unknown> {
 
 async function uploadProbeSets(api: Api, urls: string[]): Promise<void> {
   const existing = new Set(
-    (await fetchOrThrow(api.client.GET("/probe-sets"))).map(
+    (await fetchOrThrow(api.client.GET("/probe-sets/predesigned"))).map(
       (p) => p.download_url,
     ),
   );
@@ -161,18 +165,12 @@ async function uploadProbeSets(api: Api, urls: string[]): Promise<void> {
       continue;
     }
 
-    const csv = await (await fetch(url)).text();
-
+    const body = { download_url: url };
     await send(
       api,
       { entity: "probe_set", id: url },
-      { download_url: url },
-      api.client.POST("/probe-sets", {
-        params: { query: { download_url: url } },
-        body: csv,
-        bodySerializer: (body) => body,
-        headers: { "Content-Type": "text/plain; charset=utf-8" },
-      }),
+      body,
+      api.client.POST("/probe-sets/predesigned", { body }),
     );
   }
 }

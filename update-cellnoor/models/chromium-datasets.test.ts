@@ -3,6 +3,7 @@ import {
   libraryReadableIds,
   changedFiles,
   parsePipeline,
+  parseProbeSetPaths,
   parseReferencePackageNames,
   selectFiles,
   type DatasetFile,
@@ -122,13 +123,59 @@ call SC_MULTI_CS(
     ).toEqual(["refdata-cellranger-arc-GRCh38-2024-A"]);
   });
 
-  test("rejects a dataset without a reference in either file", () => {
-    expect(() =>
+  test("finds no reference when neither file has one", () => {
+    expect(
       parseReferencePackageNames(
         "call SC_MULTI_CS()",
         "cellranger multi --id=x --csv=x.csv",
       ),
-    ).toThrow();
+    ).toEqual([]);
+  });
+});
+
+describe("a cellranger multi invocation with probe sets", () => {
+  const invocation = `# [gene-expression]
+# create-bam,false
+# probe-set,/sc/service/analysis/develop/nf-tenx/assets/probe_sets/custom/Custom-ProbeSet_TNNT2-EGFP-WPRE_GRCm39-2024-A.csv
+# probe-set,/sc/service/analysis/develop/nf-tenx/assets/probe_sets/chromium/Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A.csv
+# #reference,/sc/service/pipelines/references/10x-rna/refdata-gex-GRCm39-2024-A
+#
+#
+# [libraries]
+# fastq_id,fastqs,feature_types
+# 26CH034-L2_GT26-20012_GACCTCTATC-TTACACCTCG,/gt/gt_delivery/jax/SingleCellBiology_Group_CT/20260601_GT26-FlynnB-217,Gene Expression
+#
+# [samples]
+# sample_id,probe_barcode_ids,description
+# WT_M285,A-A04,Heart
+#
+@include "rna/sc_multi_cs.mro"
+
+call SC_MULTI_CS(
+    no_preflight = false,
+    config       = {
+        bytes: null,
+        file:  "/sc/service/tmp/pubdir/flex_multi/26CH034-L2-L3-L4-L5_Hinson-Pool1.csv",
+    },
+    sample_desc  = "",
+    sample_id    = "26CH034-Hinson-Pool1",
+)
+`;
+
+  test("reads every probe set in a cellranger multi config", () => {
+    expect(parseProbeSetPaths(invocation)).toEqual([
+      "/sc/service/analysis/develop/nf-tenx/assets/probe_sets/custom/Custom-ProbeSet_TNNT2-EGFP-WPRE_GRCm39-2024-A.csv",
+      "/sc/service/analysis/develop/nf-tenx/assets/probe_sets/chromium/Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A.csv",
+    ]);
+  });
+
+  test("skips a commented-out reference", () => {
+    expect(
+      parseReferencePackageNames(
+        invocation,
+        "cellranger multi --id=26CH034-Hinson-Pool1 --csv=26CH034-L2-L3-L4-L5_Hinson-Pool1.csv",
+      ),
+    ).toEqual([]);
   });
 });
 
