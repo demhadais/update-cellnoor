@@ -65,31 +65,29 @@ export async function syncProjects(
 
     ids.set(current.name, current.id);
 
-    const { members, ...record } = project;
-    const params = { path: { id: current.id } };
-
-    if (!matches(record, current)) {
-      await send(
-        api,
-        { entity: "project", id: project.name },
-        record,
-        api.client.PUT("/projects/{id}", { params, body: record }),
-      );
-    }
-
-    await syncIds(
-      api,
-      { entity: "project", id: project.name },
-      members,
-      current.members,
-      {
-        add: (ids) =>
-          api.client.POST("/projects/{id}/people", { params, body: ids }),
-        remove: (ids) =>
-          api.client.DELETE("/projects/{id}/people", { params, body: ids }),
-      },
-    );
+    await addProjectMembers(api, current, project.members);
   }
 
   return ids;
+}
+
+// Members are never removed, because people also add them in the web app
+export async function addProjectMembers(
+  api: Api,
+  { id, name, members }: Schemas["ProjectDetailed"],
+  personIds: string[],
+): Promise<void> {
+  const missing = [...new Set(personIds)].filter((p) => !members.includes(p));
+
+  if (missing.length > 0) {
+    await send(
+      api,
+      { entity: "project", id: name },
+      missing,
+      api.client.POST("/projects/{id}/people", {
+        params: { path: { id } },
+        body: missing,
+      }),
+    );
+  }
 }

@@ -5,6 +5,9 @@ microsoft_client_secret = ""
 microsoft_sharepoint_site_id = ""
 api_base_url = "https://api.cellnoor.jax.org"
 api_key = ""
+pi_list_path = "/sc/service/etc/pi-list.csv"
+ldap_email = "svc-singlecell@jax.org"
+ldap_password_file = "/sc/service/etc/.secrets/pass-stripped"
 
 # People, institutions, and labs
 [workbooks.people_and_institutions]

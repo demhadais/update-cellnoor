@@ -12,6 +12,7 @@ import seedData from "../seed-data.json";
 import { syncInstitutions } from "./models/institutions.ts";
 import { syncPeople } from "./models/people.ts";
 import { syncProjects } from "./models/projects.ts";
+import { syncProjectMembers } from "./models/project-members.ts";
 import {
   deleteSpecimensWithoutSuspensions,
   syncSpecimens,
@@ -93,6 +94,7 @@ async function main() {
       peopleAndInstitutions.labs,
       personIds,
     );
+    await syncProjectMembers(api, config, personIds);
 
     const specimens = await syncSpecimens(
       api,
