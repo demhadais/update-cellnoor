@@ -62,6 +62,9 @@ export const ConfigValidator = z.object({
   microsoft_sharepoint_site_id: z.string(),
   api_base_url: z.string(),
   api_key: z.string(),
+  pi_list_path: z.string(),
+  ldap_email: z.string(),
+  ldap_password_file: z.string(),
   workbooks: z.object({
     people_and_institutions: PeopleAndInstitutionsWorkbook,
     sample_inventory: SampleInventoryWorkbook,

@@ -27,6 +27,7 @@ const ENTITIES = {
     }),
   },
   institution_email_domain: { plural: "email domains" },
+  pi_list_entry: { plural: "PI list entries" },
   person: {
     plural: "people",
     sheet: ({ people_and_institutions: w }) => ({
